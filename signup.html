@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essomé 2.0 - Inscription</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables de base (Identiques au Login) */
+        :root {
+            --primary-color: #7B42F6; /* Violet Essomé */
+            --secondary-color: #FF5D7B; /* Rose / Rouge */
+            --bg-page: #F8F8FC; /* Fond de page très clair */
+            --text-dark: #2F3249;
+            --text-light: #5A6A85;
+            --card-bg: white;
+            --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --border-radius: 20px;
+            --border-radius-small: 8px;
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        /* ==================
+           1. Header/Navigation 
+           ================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-links .dropdown-icon {
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+        .profile-icon {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+        
+        /* ==================
+           2. Contenu principal (Grille 2 colonnes)
+           ================== */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+            padding: 40px 20px;
+        }
+
+        .auth-box {
+            display: flex;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            max-width: 1000px;
+            width: 90%;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* 2.1 Colonne de Gauche (Informations & Illustration - Identique au Login) */
+        .auth-left {
+            width: 50%;
+            padding: 50px;
+            color: var(--text-white);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(123, 66, 246, 1) 0%, rgba(160, 100, 255, 1) 100%);
+        }
+
+        .auth-left-content {
+            z-index: 10;
+            max-width: 400px;
+        }
+        
+        .auth-left h2 {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        /* Illustration au centre du bloc gauche */
+        .illustration-central {
+            width: 80%;
+            height: 300px;
+            /* Simulation de l'illustration du personnage qui coche */
+            background: url('illustration-signup-form.png') no-repeat center center/contain;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Styles spécifiques pour le grand texte sur le côté gauche */
+        .left-promo {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            z-index: 20;
+            max-width: 150px;
+            text-align: left;
+        }
+        .left-promo h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+        .left-promo p {
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        .left-promo .highlight {
+            color: var(--secondary-color); 
+            font-weight: 600;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* 2.2 Colonne de Droite (Formulaire d'Inscription) */
+        .auth-right {
+            width: 50%;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .auth-form-content {
+            max-width: 350px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .input-icon-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-icon-group i {
+            position: absolute;
+            left: 15px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        
+        .input-icon-group input,
+        .input-icon-group select { /* Ajout du style pour le select */
+            width: 100%;
+            padding: 12px 15px 12px 40px; 
+            border: 1px solid #E0E0E8;
+            border-radius: var(--border-radius-small);
+            font-size: 1rem;
+            color: var(--text-dark);
+            appearance: none; /* Cache la flèche par défaut sur les selects */
+            transition: border-color 0.3s;
+        }
+        .input-icon-group select {
+            padding-right: 40px; /* Espace pour la flèche personnalisée */
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        .input-icon-group input:focus,
+        .input-icon-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .input-icon-group .eye-icon {
+            position: absolute;
+            right: 15px;
+            left: auto;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        /* Flèche de sélection pour le Pays */
+        .input-icon-group .select-arrow {
+            position: absolute;
+            right: 15px;
+            left: auto;
+            color: var(--text-light);
+            pointer-events: none; /* Permet le clic à travers l'icône */
+        }
+
+        /* Checkbox et conditions */
+        .terms-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+        .terms-checkbox input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            border-color: var(--primary-color);
+            accent-color: var(--primary-color); /* Couleur du coche */
+        }
+
+
+        /* Bouton de soumission */
+        .main-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px 0;
+            border-radius: var(--border-radius-small);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .main-btn:hover {
+            background-color: #6C33E0;
+            box-shadow: 0 4px 15px rgba(123, 66, 246, 0.3);
+        }
+
+        /* Lien Se connecter */
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+        .login-link a {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Simulation de l'image de fond droite (Identique au Login) */
+        .auth-background-image {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 250px; 
+            height: 100%;
+            z-index: 1;
+            opacity: 0.5;
+            background: url('hero-student.png') no-repeat center right/cover;
+            background-image: linear-gradient(to top right, rgba(255, 93, 123, 0.2), transparent);
+        }
+        
+        /* Styles spécifiques pour les petits cercles colorés de la maquette */
+        .bubble-accent {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            opacity: 0.8;
+            z-index: 50;
+        }
+        .bubble-1 { bottom: 10px; right: 10px; background-color: #FEEBEB; }
+        .bubble-2 { bottom: 0; right: 40px; background-color: #E2E2FF; }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Essomé 2.0</div>
+        <nav class="nav-links">
+            <a href="#">Pour le Lycée <i class="fas fa-chevron-down dropdown-icon"></i></a>
+            <a href="#">Pour le collège <i class="fas fa-chevron-down dropdown-icon"></i></a>
+            <a href="#">Cours <i class="fas fa-chevron-down dropdown-icon"></i></a>
+            <a href="#">Pays</a>
+            <a href="#">Profile <i class="fas fa-user-circle profile-icon"></i></a>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            
+            <div class="auth-left">
+                <div class="left-promo">
+                    <span class="highlight">N'arrête jam</span>
+                    <h3>Dével<br>avec<br>grâce</h3>
+                    <p>Essomé 2.0 est un permet de certifications à l'ap</p>
+                    <button style="background: white; color: var(--text-dark); border: none; padding: 8px 15px; border-radius: var(--border-radius-small); margin-top: 15px; font-size: 0.9rem; cursor: pointer;">Pour Maternelle</button>
+                </div>
+                
+                <div class="auth-left-content">
+                    <h2>La Plateforme Digitale de Valorisation des Brevets</h2>
+                    <div class="illustration-central">
+                        </div>
+                </div>
+                
+                <div style="position: absolute; top: 10px; right: 10px; font-size: 2rem; color: #FFF8E1; z-index: 5;">💡</div>
+            </div>
+
+            <div class="auth-right">
+                <div class="auth-form-content">
+                    
+                    <form action="#" method="POST">
+                        
+                        <div class="form-group">
+                            <label for="full_name">Nom complet</label>
+                            <div class="input-icon-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="full_name" name="full_name" value="Junior GNATAMATO" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="country">Pays</label>
+                            <div class="input-icon-group">
+                                <i class="fas fa-globe"></i>
+                                <select id="country" name="country" required>
+                                    <option value="" disabled selected>Sélectionner un pays</option>
+                                    <option value="FR">France</option>
+                                    <option value="TG">Togo</option>
+                                    <option value="CI">Côte d'Ivoire</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <div class="input-icon-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="email" name="email" value="junior.gnamato@gmail.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Mot de passe</label>
+                            <div class="input-icon-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" name="password" value="**********" required>
+                                <i class="fas fa-eye eye-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="terms" name="terms" checked required>
+                            <label for="terms">J'accepte les conditions d'utilisation</label>
+                        </div>
+
+                        <button type="submit" class="main-btn">S'inscrire</button>
+                        
+                        <div class="login-link">
+                            Déjà un compte ? <a href="#">Se connecter</a>
+                        </div>
+                    </form>
+                </div>
+                <div class="auth-background-image"></div>
+            </div>
+
+        </div>
+    </div>
+    
+    <div style="text-align: center; padding: 40px 20px;">
+        <h2 style="font-size: 2rem;">Vidéo et audio de haute qualité</h2>
+    </div>
+
+</body>
+</html>

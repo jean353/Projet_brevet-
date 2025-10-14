@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ajouter un Brevet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables de style Essomé/InnovaValor */
+        :root {
+            --primary-color: #7B42F6; /* Violet */
+            --secondary-color: #FF5D7B; /* Rose */
+            --bg-sidebar: #2F3249; /* Noir/Gris foncé */
+            --bg-page: #F8F8FC; /* Fond de page clair */
+            --text-dark: #2F3249;
+            --text-light: #5A6A85;
+            --text-white: #FFFFFF;
+            --sidebar-active-bg: #E3006F; /* Rose vif pour l'actif */
+            --card-bg: white;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+            --border-radius-small: 5px;
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+        }
+
+        /* ==================
+           1. Sidebar (Barre Latérale) - Reprise de la structure du Dashboard
+           ================== */
+        .sidebar {
+            width: 250px;
+            background-color: var(--bg-sidebar);
+            color: var(--text-white);
+            flex-shrink: 0;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar .logo {
+            padding: 0 20px 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .profile-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .profile-dropdown img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu-category {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 10px 20px 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-white);
+            gap: 15px;
+        }
+        
+        /* Style actif pour "Ajouter un brevet" */
+        .menu-item.active-upload a {
+            background-color: var(--secondary-color); /* Rose vif pour l'élément actif spécial */
+        }
+        
+        /* ==================
+           2. Main Content & Header
+           ================== */
+        .main-content {
+            flex-grow: 1;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            z-index: 50;
+        }
+        .header-left span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .search-box input {
+            padding: 8px 15px;
+            border: 1px solid #E0E0E8;
+            border-radius: var(--border-radius-small);
+            font-size: 0.9rem;
+        }
+        .header-right i {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* ==================
+           3. Page Content - Ajouter un Brevet
+           ================== */
+        .page-content {
+            padding: 0; /* Pas de padding ici car la bannière prend la largeur */
+            flex-grow: 1;
+        }
+
+        /* 3.1 Bannière de Profil */
+        .profile-header {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            /* L'image n'a pas de bordure supérieure-droite ou gauche */
+        }
+        .profile-header-banner {
+            height: 100%;
+            width: 100%;
+            /* Simulation de l'image de montagne rose fournie */
+            background-image: url('placeholder-mountain-banner.jpg'); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .profile-header-info {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            color: white;
+        }
+        .profile-header-info p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* 3.2 Formulaire d'Upload */
+        .upload-area-container {
+            display: flex;
+            justify-content: center;
+            /* La carte est positionnée pour chevaucher la bannière */
+            margin-top: -100px; 
+            z-index: 10;
+            position: relative;
+        }
+        
+        .upload-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            width: 600px;
+            text-align: center;
+        }
+
+        .upload-card h3 {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .drop-zone {
+            border: 2px dashed #D0C0FA; /* Trait violet clair */
+            background-color: #F8F8FC; /* Fond très clair */
+            padding: 50px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+        }
+        
+        .drop-zone i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .drop-zone p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .drop-zone .browse-link {
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Section Téléchargement (Uploaded) */
+        .uploaded-section {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .uploaded-section h4 {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        /* Fichier en cours d'Upload (Dsahboard - Profile (3).jpg) */
+        .uploading-file {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .uploading-file p {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        .progress-bar-container {
+            height: 6px;
+            background-color: #E0E0E8;
+            border-radius: 3px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 70%; /* Exemple de 70% */
+            background-color: var(--primary-color);
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        /* Fichiers déjà Uploadés (Dsahboard - Profile (1).jpg) */
+        .uploaded-file-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .uploaded-file-item input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #E0E0E8;
+            border-radius: var(--border-radius-small);
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            background-color: white;
+        }
+        
+        .uploaded-file-item .remove-icon {
+            color: var(--secondary-color);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        .uploaded-file-item.error input {
+             border-color: var(--secondary-color);
+        }
+        .uploaded-file-item.error .error-message {
+            font-size: 0.75rem;
+            color: var(--secondary-color);
+            margin-top: -5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+
+        /* Bouton d'action */
+        .action-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: var(--border-radius-small);
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Logo</div>
+        
+        <div class="profile-dropdown">
+            <img src="https://via.placeholder.com/40/FF5D7B/FFFFFF?text=BA" alt="Profile Image">
+            <div>
+                <h4>Brooklyn Alice</h4>
+                <p style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.7);">Mentor</p>
+            </div>
+            <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-category">Dashboards</li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-chart-bar"></i> Analyses</a>
+            </li>
+
+            <li class="menu-category">Pages</li>
+            <li class="menu-item active-upload">
+                <a href="#"><i class="fas fa-shopping-bag"></i> Ajouter un brevet</a>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-book-open"></i> Mes brevets</a>
+            </li>
+            
+            <li class="menu-category">Docs</li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-folder-open"></i> Mes cours <i class="fas fa-chevron-down" style="margin-left: auto;"></i></a>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-comments"></i> Discussions <i class="fas fa-chevron-down" style="margin-left: auto;"></i></a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="main-content">
+        
+        <header class="top-header">
+            <div class="header-left">
+                <span><a href="#" style="color: var(--text-light);">/ Pages</a> / <span class="current-page">Profile Overview</span></span>
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search here">
+                </div>
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-bell"></i>
+                <i class="fas fa-cog"></i>
+            </div>
+        </header>
+
+        <div class="page-content">
+            
+            <div class="profile-header">
+                <div class="profile-header-banner">
+                    <div class="profile-header-info">
+                        <p>Profile Overview</p>
+                        <p>17.05.2021</p>
+                        <p>4:34PM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="upload-area-container">
+                <div class="upload-card">
+                    <h3>Ajouter un brevet</h3>
+                    
+                    <div class="drop-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop files or <span class="browse-link">Browse</span></p>
+                        <p style="font-size: 0.7rem; color: var(--text-light); margin-top: 10px;">Supported formats: JPEG, PNG, GIF, MP4, PDF, PSD, AI, Word, PPT</p>
+                    </div>
+                    
+                    <div class="uploaded-section">
+                        <div class="uploading-file">
+                            <p><span>Uploading - 3/3 files</span><span></span></p>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 70%;"></div>
+                            </div>
+                        </div>
+
+                        <h4>Uploaded</h4>
+                        
+                        <div class="uploaded-file-item">
+                            <input type="text" value="document-name.PDF" readonly style="background-color: #E8F5E9; border-color: #4CAF50;">
+                            <i class="fas fa-times remove-icon"></i>
+                        </div>
+                        
+                        <div class="uploaded-file-item">
+                            <input type="text" value="image-name-qpos-herz.png" readonly style="background-color: #E8F5E9; border-color: #4CAF50;">
+                            <i class="fas fa-times remove-icon"></i>
+                        </div>
+
+                        <div class="uploaded-file-item error">
+                            <input type="text" value="your-file-here.PDF" readonly style="background-color: #FFEBEE; border-color: var(--secondary-color);">
+                            <i class="fas fa-times remove-icon"></i>
+                        </div>
+                        <span class="error-message">This document is not supported, please delete and upload another file.</span>
+                        
+                        <button class="action-btn" style="margin-top: 20px;">UPLOAD FILES</button>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essomé 2.0 - Détails du Mentor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables de base */
+        :root {
+            --primary-color: #7B42F6; /* Violet Essomé */
+            --secondary-color: #FF5D7B; /* Rose / Rouge */
+            --bg-page: #F8F8FC; /* Fond de page très clair */
+            --bg-dark: #2F3249; /* Fond Footer/Newsletter */
+            --text-dark: #2F3249;
+            --text-light: #5A6A85;
+            --text-white: #FFFFFF;
+            --card-bg: white;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --border-radius-small: 8px;
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        section {
+            padding: 40px 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Bouton Principal */
+        .main-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: var(--border-radius-small);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .main-btn:hover {
+            background-color: #6C33E0;
+            box-shadow: 0 4px 15px rgba(123, 66, 246, 0.3);
+        }
+
+        /* ==================
+           1. Header/Navigation 
+           ================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .profile .fa-user-circle {
+            font-size: 1.8rem;
+        }
+        
+        /* ==================
+           2. Hero/Entête Mentor
+           ================== */
+        .mentor-hero-section {
+            padding: 40px 5% 60px;
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Chemin de navigation (Home / Mentor / Name) */
+        .breadcrumb {
+            font-size: 0.9rem; 
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+        .breadcrumb a {
+            color: var(--text-light);
+        }
+        .breadcrumb span {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .mentor-details-grid {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        
+        /* Contenu du Mentor (Photo, Nom, Description) */
+        .mentor-content {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .mentor-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #E0E0E8;
+        }
+
+        .mentor-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #ccc;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+        .mentor-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .mentor-info h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .mentor-info p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        /* Navigation (About/Brevets) */
+        .mentor-nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .mentor-nav button {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 1px solid #E0E0E8;
+            padding: 8px 18px;
+            border-radius: var(--border-radius-small);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .mentor-nav button.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        /* Corps de la page (About/Certification) */
+        .content-block h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .content-block p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* 2.2 Colonne de Droite (Statistiques et Info) */
+        .mentor-stats {
+            flex: 1;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-light);
+            max-width: 350px;
+        }
+        
+        .stats-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        .stats-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #F0F0F8;
+            font-size: 0.95rem;
+        }
+        .stats-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .stats-list span:last-child {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .stats-list .rating-value {
+            color: gold;
+        }
+        .stats-list .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+        .stats-list .social-icons i {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            transition: color 0.2s;
+        }
+        .stats-list .social-icons i:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Accent de fond (points) */
+        .dots-background {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            z-index: 1;
+            /* Simulation des points */
+            background-image: radial-gradient(var(--primary-color) 1px, transparent 1px);
+            background-size: 15px 15px;
+            opacity: 0.1;
+        }
+
+        /* =======================================
+           3. Section Newsletter & Footer (Identique aux autres pages)
+           ======================================= */
+        .newsletter-section {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            padding: 60px 5%;
+            margin-top: 80px;
+        }
+
+        .newsletter-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .newsletter-text {
+            max-width: 50%;
+        }
+
+        .newsletter-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .newsletter-text p {
+            font-size: 0.9rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            max-width: 400px;
+        }
+
+        .newsletter-form input {
+            padding: 12px 15px;
+            border: none;
+            border-radius: var(--border-radius-small);
+            flex-grow: 1;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--border-radius-small);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .main-footer {
+            background-color: white;
+            color: var(--text-light);
+            padding: 50px 5%;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            gap: 40px;
+            padding-bottom: 30px;
+            margin-bottom: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Logo</div>
+        <nav class="nav-links">
+            <a href="#">Accueil</a>
+            <a href="#">Dashboard</a>
+            <a href="#">Mes cours</a>
+            <a href="#">Pricing</a>
+        </nav>
+        <div class="profile">
+            <span>Profile</span>
+            <i class="fas fa-user-circle"></i>
+        </div>
+    </header>
+
+    <main>
+        <section class="mentor-hero-section">
+            <div class="container">
+                <p class="breadcrumb">
+                    <a href="#">Home</a> | <a href="#">Mentor</a> | <span>Kritsin Watson</span>
+                </p>
+
+                <div class="mentor-profile-header">
+                    <div class="mentor-photo">
+                        <img src="https://via.placeholder.com/150/5A6A85/FFFFFF?text=KW" alt="Photo de Kritsin Watson">
+                    </div>
+                    
+                    <div class="mentor-info">
+                        <h2>Kritsin Watson</h2>
+                        <p>Founder & Mentor</p>
+                        <button class="main-btn">Contacter</button>
+                    </div>
+                </div>
+                
+                <div class="mentor-details-grid">
+                    <div class="mentor-content">
+                        <div class="mentor-nav">
+                            <button class="active">About</button>
+                            <button>Brevets</button>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>About Kritsin</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis consectetur adipiscing elit.</p>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis consectetur adipiscing elit.</p>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>Certification</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis consectetur adipiscing elit.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mentor-stats">
+                        <ul class="stats-list">
+                            <li><span>Total Course</span> <span>30</span></li>
+                            <li><span>Ratings</span> <span class="rating-value">4.9 (153)
+                                <i class="fas fa-star"></i>
+                            </span></li>
+                            <li><span>Experiences</span> <span>10 Years</span></li>
+                            <li><span>Graduated</span> <span>Yes</span></li>
+                            <li><span>Language</span> <span>English, French</span></li>
+                            <li><span>Social</span> 
+                                <span class="social-icons">
+                                    <i class="fab fa-facebook-f"></i>
+                                    <i class="fab fa-twitter"></i>
+                                    <i class="fab fa-linkedin-in"></i>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="dots-background"></div>
+        </section>
+
+    </main>
+
+    <section class="newsletter-section">
+        <div class="container newsletter-content">
+            <div class="newsletter-text">
+                <h3>Subscribe For Get Update Every New Courses</h3>
+                <p>20k+ students daily learn with Eduvi. Subscribe for new courses.</p>
+            </div>
+            <div class="newsletter-form">
+                <input type="email" placeholder="enter your email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">Eduvi</div>
+                <p>© 2021 Eduvi.co is a registered trademark of Eduvi.co</p>
+            </div>
+            <div class="footer-col">
+                <h4>Courses</h4>
+                <a href="#">Classroom courses</a>
+                <a href="#">Virtual classroom courses</a>
+                <a href="#">Video Courses</a>
+                <a href="#">Offline Courses</a>
+            </div>
+            <div class="footer-col">
+                <h4>Community</h4>
+                <a href="#">Learners</a>
+                <a href="#">Partners</a>
+                <a href="#">Developers</a>
+                <a href="#">Transactions</a>
+                <a href="#">Blog</a>
+                <a href="#">Teaching Center</a>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <a href="#">Home</a>
+                <a href="#">Professional Education</a>
+                <a href="#">Courses</a>
+                <a href="#">Admissions</a>
+                <a href="#">Testimonial</a>
+                <a href="#">Programs</a>
+            </div>
+            <div class="footer-col">
+                <h4>More</h4>
+                <a href="#">Press</a>
+                <a href="#">Investors</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Help</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnovaValor - Devenir Mentor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables de base */
+        :root {
+            --primary-color: #7B42F6; /* Violet Essomé/InnovaValor */
+            --secondary-color: #FF5D7B; /* Rose / Rouge */
+            --bg-page: #F8F8FC; /* Fond de page très clair */
+            --bg-dark: #2F3249; /* Fond Footer/Newsletter */
+            --text-dark: #2F3249;
+            --text-light: #5A6A85;
+            --text-white: #FFFFFF;
+            --card-bg: white;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --border-radius-small: 8px;
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        section {
+            padding: 40px 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Bouton Principal */
+        .main-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: var(--border-radius-small);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .main-btn:hover {
+            background-color: #6C33E0;
+            box-shadow: 0 4px 15px rgba(123, 66, 246, 0.3);
+        }
+
+        /* ==================
+           1. Header/Navigation 
+           ================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        .profile {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        /* ==================
+           2. Hero Section (Rejoindre Mentor)
+           ================== */
+        .mentor-hero {
+            background-color: white;
+            padding: 50px 5% 70px;
+            position: relative;
+            overflow: hidden;
+        }
+        .mentor-hero .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Fil d'Ariane */
+        .breadcrumb {
+            font-size: 0.9rem; 
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        .breadcrumb a {
+            color: var(--text-light);
+        }
+        .breadcrumb span {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            max-width: 500px;
+            font-weight: 700;
+        }
+        
+        /* Simulation de l'illustration */
+        .hero-illustration {
+            width: 300px;
+            height: 200px;
+            background: url('placeholder-mentor-group.png') no-repeat center center/contain;
+            background-color: #FEEBEB; /* Couleur de fond rose/rouge clair */
+            border-radius: var(--border-radius);
+        }
+        
+        /* ==================
+           3. Apply As Instructor
+           ================== */
+        .apply-section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        /* Image du mentor à gauche */
+        .mentor-photo-lg {
+            flex-shrink: 0;
+            width: 350px;
+            height: 450px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            /* Simulation de l'image */
+            background: url('placeholder-mentor-apply.png') no-repeat center center/cover;
+        }
+
+        /* Contenu à droite */
+        .apply-content {
+            flex-grow: 1;
+            padding-top: 20px;
+        }
+
+        .apply-content h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .apply-content p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+
+        .selection-criteria {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .selection-criteria h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .criteria-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .criteria-tabs button {
+            background-color: transparent;
+            border: none;
+            color: var(--text-light);
+            font-weight: 500;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        .criteria-tabs button.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            font-weight: 600;
+        }
+
+        .criteria-list {
+            list-style: none;
+        }
+        .criteria-list li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+        .criteria-list li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .apply-content .main-btn {
+            width: auto;
+            margin-top: 20px;
+        }
+
+        /* ==================
+           4. Comment devenir mentor
+           ================== */
+        .how-to-mentor-section {
+            padding: 80px 5% 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .how-to-mentor-section h2 {
+            font-size: 2rem;
+            margin-bottom: 50px;
+        }
+        
+        /* Simulation du fond de points */
+        .dots-bg-top {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 200px;
+            background-image: radial-gradient(#FF5D7B 1px, transparent 1px);
+            background-size: 15px 15px;
+            opacity: 0.1;
+        }
+        
+        /* Conteneur de la vidéo de processus */
+        .process-video-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            padding: 20px;
+            text-align: left;
+        }
+
+        .video-player-process {
+            background-color: var(--bg-dark);
+            border-radius: var(--border-radius-small);
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            /* Simulation de la vidéo */
+            background: url('placeholder-video-process.png') no-repeat center center/cover;
+        }
+        
+        .video-overlay-text {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: var(--border-radius-small);
+            font-weight: 600;
+        }
+
+
+        /* =======================================
+           5. Section Newsletter & Footer 
+           ======================================= */
+        .newsletter-section {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            padding: 60px 5%;
+            margin-top: 80px;
+        }
+
+        .newsletter-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .newsletter-text {
+            max-width: 50%;
+        }
+
+        .newsletter-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .newsletter-text p {
+            font-size: 0.9rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            max-width: 400px;
+        }
+
+        .newsletter-form input {
+            padding: 12px 15px;
+            border: none;
+            border-radius: var(--border-radius-small);
+            flex-grow: 1;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--border-radius-small);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .main-footer {
+            background-color: white;
+            color: var(--text-light);
+            padding: 50px 5%;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            gap: 40px;
+            padding-bottom: 30px;
+            margin-bottom: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Logo</div>
+        <nav class="nav-links">
+            <a href="#">Accueil</a>
+            <a href="#">Dashboard</a>
+            <a href="#">Mes cours</a>
+            <a href="#">Pricing</a>
+        </nav>
+        <a href="#" class="profile">
+            <i class="fas fa-user-circle"></i>
+        </a>
+    </header>
+
+    <main>
+        <section class="mentor-hero">
+            <div class="container">
+                <div class="hero-text">
+                    <p class="breadcrumb">
+                        <a href="#">Accueil</a> | <span>Devenir Mentor</span>
+                    </p>
+                    <h1>Rejoignez InnovaValor comme Mentor</h1>
+                </div>
+                <div class="hero-illustration">
+                    </div>
+            </div>
+        </section>
+
+        <section class="apply-section">
+            
+            <div class="mentor-photo-lg">
+                </div>
+            
+            <div class="apply-content">
+                <h2>Apply As Instructor</h2>
+                <p>Devenir mentor chez InnovaValor, c'est guider les innovateurs vers la réussite. Votre rôle est d'accompagner les porteurs dans la structuration, la protection et la valorisation de leurs brevets. Voici les critères de sélection pour rejoindre notre réseau d'experts :</p>
+                
+                <div class="selection-criteria">
+                    <h4>Critères de sélection</h4>
+                    <div class="criteria-tabs">
+                        <button class="active">Critères de sélection</button>
+                        <button>Code de conduite</button>
+                    </div>
+                    
+                    <ul class="criteria-list">
+                        <li>Doit être un véritable et remarquable explorateur</li>
+                        <li>Expérience en innovation ou propriété intellectuelle</li>
+                        <li>Capacité à accompagner des projets techniques</li>
+                        <li>Intérêt pour le mentorat et le transfert de connaissances</li>
+                    </ul>
+                    
+                    <button class="main-btn">Postuler</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-to-mentor-section">
+            <div class="dots-bg-top"></div>
+            <h2>Comment devenir mentor sur InnovaValor ?</h2>
+
+            <div class="process-video-card">
+                <div class="video-player-process">
+                    <div class="video-overlay-text">
+                        1 Simple step, that's all you go
+                    </div>
+                    <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); color: white;">
+                        <i class="fas fa-play-circle" style="font-size: 3rem; cursor: pointer;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <section class="newsletter-section" style="background-color: var(--bg-dark); color: var(--text-white); padding: 60px 5%;">
+        <div class="container newsletter-content" style="flex-direction: column; text-align: center;">
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 10px;">Abonnez-vous pour recevoir les dernières innovations et appels à mentorat</h3>
+                <p style="font-size: 0.9rem;">20k+ students daily learn with Eduvi. Subscribe for new courses.</p>
+            </div>
+            <div class="newsletter-form" style="max-width: 450px;">
+                <input type="email" placeholder="enter your email" style="background-color: #5A6A85; color: white;">
+                <button class="main-btn" style="background-color: var(--primary-color);">Subscribe</button>
+            </div>
+            <div style="position: absolute; top: -10px; left: 10%; width: 50px; height: 50px; background-color: #FF5D7B; border-radius: 50%; z-index: 10; opacity: 0.8;"></div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">Eduvi</div>
+                <p>© 2021 Eduvi.co is a registered trademark of Eduvi.co</p>
+            </div>
+            <div class="footer-col">
+                <h4>Courses</h4>
+                <a href="#">Classroom courses</a>
+                <a href="#">Virtual classroom courses</a>
+                <a href="#">Video Courses</a>
+                <a href="#">Offline Courses</a>
+            </div>
+            <div class="footer-col">
+                <h4>Community</h4>
+                <a href="#">Learners</a>
+                <a href="#">Partners</a>
+                <a href="#">Developers</a>
+                <a href="#">Transactions</a>
+                <a href="#">Blog</a>
+                <a href="#">Teaching Center</a>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <a href="#">Home</a>
+                <a href="#">Professional Education</a>
+                <a href="#">Courses</a>
+                <a href="#">Admissions</a>
+                <a href="#">Testimonial</a>
+                <a href="#">Programs</a>
+            </div>
+            <div class="footer-col">
+                <h4>More</h4>
+                <a href="#">Press</a>
+                <a href="#">Investors</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Help</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essomé 2.0 - Détails du Brevet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables de base */
+        :root {
+            --primary-color: #7B42F6; /* Violet Essomé */
+            --secondary-color: #FF5D7B; /* Rose / Rouge */
+            --bg-page: #F8F8FC; /* Fond de page très clair */
+            --bg-dark: #2F3249; /* Fond Footer/Newsletter */
+            --text-dark: #2F3249;
+            --text-light: #5A6A85;
+            --text-white: #FFFFFF;
+            --card-bg: white;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --border-radius-small: 8px;
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        section {
+            padding: 40px 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Bouton Principal */
+        .main-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius-small);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            width: 100%;
+        }
+        .main-btn:hover {
+            background-color: #6C33E0;
+            box-shadow: 0 4px 15px rgba(123, 66, 246, 0.3);
+        }
+
+        /* ==================
+           1. Header/Navigation 
+           ================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        .nav-links a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .profile .fa-user-circle {
+            font-size: 1.8rem;
+        }
+        
+        /* Chemin de navigation (Home / Courses / Course Details) */
+        .breadcrumb {
+            font-size: 0.9rem; 
+            margin-bottom: 20px;
+            color: var(--text-light);
+            padding: 20px 5% 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .breadcrumb a {
+            color: var(--text-light);
+        }
+        .breadcrumb span {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* ==================
+           2. Contenu principal : Vidéo & Playlist
+           ================== */
+        .course-details-main {
+            display: flex;
+            gap: 30px;
+            padding: 30px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 2.1 Colonne de Gauche (Vidéo & Description) */
+        .main-content {
+            flex: 3;
+        }
+        
+        /* Conteneur Vidéo */
+        .video-player {
+            background-color: #2F3249; /* Couleur de fond foncé pour la vidéo */
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+            height: 400px; /* Taille fixe pour simuler le lecteur */
+            margin-bottom: 20px;
+        }
+        /* Simulation de la vidéo */
+        .video-player img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .video-title {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* 2.2 Colonne de Droite (Playlist) */
+        .playlist-sidebar {
+            flex: 1;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow-light);
+            max-width: 350px;
+        }
+        
+        .playlist-sidebar h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .playlist-item {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius-small);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .playlist-item:hover, .playlist-item.active {
+            background-color: var(--bg-page);
+        }
+
+        .playlist-thumbnail {
+            width: 60px;
+            height: 60px;
+            background-color: #E0E0E8;
+            border-radius: 5px;
+            position: relative;
+        }
+        .playlist-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .playlist-details {
+            flex-grow: 1;
+        }
+        .playlist-details h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        .playlist-details p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* ==================
+           3. Description, Certification, Cible
+           ================== */
+        .course-info {
+            padding: 0 5% 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Bloc de détails (Prix, Instructeur, Durée...) */
+        .info-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 30px;
+            border: 1px solid #E0E0E8;
+        }
+        .info-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .info-card .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .info-detail-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        .info-detail-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #F0F0F8;
+            font-size: 0.95rem;
+        }
+        .info-detail-list li span:last-child {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .info-detail-list .rating {
+            color: gold;
+        }
+
+        /* Sections de texte */
+        .text-section {
+            margin-bottom: 30px;
+        }
+        .text-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .text-section p, .text-section ul {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        .text-section ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+        .text-section ul li {
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .text-section ul li::before {
+            content: "\f061"; /* Icône de flèche ou étoile */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--secondary-color);
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+        
+        /* ==================
+           4. Cours Similaires
+           ================== */
+        .similar-courses {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .similar-courses h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .course-card {
+            display: flex;
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            gap: 15px;
+            align-items: center;
+            transition: box-shadow 0.2s;
+            border: 1px solid #E0E0E8;
+        }
+        .course-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: var(--border-radius-small);
+        }
+        .course-details {
+            flex-grow: 1;
+        }
+        .course-details h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .course-details .rating {
+            color: gold;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+        }
+        .course-details .price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .course-card .price-tag {
+            margin-left: auto;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            align-self: flex-start;
+            padding-top: 5px;
+        }
+
+        /* =======================================
+           5. Section Newsletter & Footer 
+           ======================================= */
+        .newsletter-section {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            padding: 60px 5%;
+            margin-top: 60px;
+        }
+
+        .newsletter-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .newsletter-text {
+            max-width: 50%;
+        }
+
+        .newsletter-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .newsletter-text p {
+            font-size: 0.9rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            max-width: 400px;
+        }
+
+        .newsletter-form input {
+            padding: 12px 15px;
+            border: none;
+            border-radius: var(--border-radius-small);
+            flex-grow: 1;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--border-radius-small);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .main-footer {
+            background-color: white;
+            color: var(--text-light);
+            padding: 50px 5%;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            gap: 40px;
+            padding-bottom: 30px;
+            margin-bottom: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Logo</div>
+        <nav class="nav-links">
+            <a href="#">Accueil</a>
+            <a href="#">Dashboard</a>
+            <a href="#">Mes cours</a>
+            <a href="#">Pricing</a>
+            <a href="#"><i class="fas fa-bell"></i></a>
+        </nav>
+        <div class="profile">
+            <span>Profile</span>
+            <i class="fas fa-user-circle"></i>
+        </div>
+    </header>
+
+    <main>
+        <p class="breadcrumb">
+            <a href="#">Home</a> | <a href="#">Courses</a> | <span>Course Details</span>
+        </p>
+
+        <div class="course-details-main">
+            <div class="main-content">
+                
+                <div class="video-player">
+                    <img src="https://via.placeholder.com/800x400/7B42F6/FFFFFF?text=Contenu+Vid%C3%A9o+du+Brevet" alt="Vidéo du cours">
+                    <div class="video-title">
+                        Brevet : Système de Purification d'Eau Éco-responsable – Épisode 2
+                    </div>
+                </div>
+
+                <div class="text-section">
+                    <h3>Description du cours</h3>
+                    <p>Ce module présente la description de purification d'eau conçu pour les zones rurales. Ce module explore le contexte, le fonctionnement du système, son développement, ainsi que les perspectives de valorisation industrielle ou artisanale.</p>
+                </div>
+                
+                <div class="text-section">
+                    <h3>Certification</h3>
+                    <p>La réussite de la participation sera remise à l'issue du visionnage intégral de la présentation du brevet et de la réussite au quiz final.</p>
+                </div>
+                
+                <div class="text-section">
+                    <h3>Public cible</h3>
+                    <p>Ce module s'adresse aux investisseurs, ingénieurs, entreprises industrielles, ONG environnementales et tout ceux qui veulent sur les produits à vendre.</p>
+                </div>
+
+                <div class="text-section">
+                    <h3>Ce que vous allez apprendre</h3>
+                    <ul>
+                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="playlist-sidebar">
+                
+                <div class="info-card">
+                    <div class="price">$49.00</div>
+                    <ul class="info-detail-list">
+                        <li><span>Instructor</span> <span>Wade Warren</span></li>
+                        <li><span>Ratings</span> <span class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </span></li>
+                        <li><span>Durations</span> <span>10 Days</span></li>
+                        <li><span>Lessons</span> <span>30</span></li>
+                        <li><span>Quizzes</span> <span>5</span></li>
+                        <li><span>Certificate</span> <span>Yes</span></li>
+                        <li><span>Language</span> <span>English</span></li>
+                        <li><span>Access</span> <span>Lifetime</span></li>
+                    </ul>
+                    <button class="main-btn">Purchase Course</button>
+                </div>
+
+                <h3>Course Playlists</h3>
+                <div>
+                    <div class="playlist-item active">
+                        <div class="playlist-thumbnail">
+                            <img src="https://via.placeholder.com/60/7B42F6/FFFFFF?text=M1" alt="Maths Introduction">
+                        </div>
+                        <div class="playlist-details">
+                            <h4>Maths - Introduction</h4>
+                            <p>3H | 20M</p>
+                        </div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="playlist-thumbnail">
+                            <img src="https://via.placeholder.com/60/7B42F6/FFFFFF?text=M2" alt="Maths for Standard 3 St">
+                        </div>
+                        <div class="playlist-details">
+                            <h4>Maths - for Standard 3 St...</h4>
+                            <p>5H | 5M</p>
+                        </div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="playlist-thumbnail">
+                            <img src="https://via.placeholder.com/60/7B42F6/FFFFFF?text=M3" alt="Maths for Standard 3 St">
+                        </div>
+                        <div class="playlist-details">
+                            <h4>Maths - for Standard 3 St...</h4>
+                            <p>4H | 2M</p>
+                        </div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="playlist-thumbnail">
+                            <img src="https://via.placeholder.com/60/7B42F6/FFFFFF?text=M4" alt="Maths for Standard 2 St">
+                        </div>
+                        <div class="playlist-details">
+                            <h4>Maths - for Standard 2 St...</h4>
+                            <p>2H | 8M</p>
+                        </div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="playlist-thumbnail">
+                            <img src="https://via.placeholder.com/60/7B42F6/FFFFFF?text=M5" alt="Maths for Standard 2 St">
+                        </div>
+                        <div class="playlist-details">
+                            <h4>Maths - for Standard 2 St...</h4>
+                            <p>3H | 1M</p>
+                        </div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="playlist-thumbnail">
+                            <img src="https://via.placeholder.com/60/7B42F6/FFFFFF?text=M6" alt="Maths for Standard 2 St">
+                        </div>
+                        <div class="playlist-details">
+                            <h4>Maths - for Standard 2 St...</h4>
+                            <p>1H | 3M</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <section class="similar-courses">
+            <h3>Cours Similaires</h3>
+            <div class="course-grid">
+                <div class="course-card">
+                    <img src="https://via.placeholder.com/80/FF5D7B/FFFFFF?text=Course" alt="Cours Similaire 1">
+                    <div class="course-details">
+                        <h4>The Three Musketeers</h4>
+                        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        <div class="price">$40.00</div>
+                    </div>
+                    <i class="fas fa-bookmark price-tag"></i>
+                </div>
+                
+                <div class="course-card">
+                    <img src="https://via.placeholder.com/80/7B42F6/FFFFFF?text=Course" alt="Cours Similaire 2">
+                    <div class="course-details">
+                        <h4>The Three Musketeers</h4>
+                        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        <div class="price">$40.00</div>
+                    </div>
+                    <i class="fas fa-bookmark price-tag"></i>
+                </div>
+
+                <div class="course-card">
+                    <img src="https://via.placeholder.com/80/7B42F6/FFFFFF?text=Course" alt="Cours Similaire 3">
+                    <div class="course-details">
+                        <h4>The Three Musketeers</h4>
+                        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        <div class="price">$40.00</div>
+                    </div>
+                    <i class="fas fa-bookmark price-tag"></i>
+                </div>
+                
+                <div class="course-card">
+                    <img src="https://via.placeholder.com/80/FF5D7B/FFFFFF?text=Course" alt="Cours Similaire 4">
+                    <div class="course-details">
+                        <h4>The Three Musketeers</h4>
+                        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        <div class="price">$40.00</div>
+                    </div>
+                    <i class="fas fa-bookmark price-tag"></i>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+
+    <section class="newsletter-section">
+        <div class="container newsletter-content">
+            <div class="newsletter-text">
+                <h3>Subscribe For Get Update Every New Courses</h3>
+                <p>20k+ students daily learn with Eduvi. Subscribe for new courses.</p>
+            </div>
+            <div class="newsletter-form">
+                <input type="email" placeholder="enter your email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">Eduvi</div>
+                <p>© 2021 Eduvi.co is a registered trademark of Eduvi.co</p>
+            </div>
+            <div class="footer-col">
+                <h4>Courses</h4>
+                <a href="#">Classroom courses</a>
+                <a href="#">Virtual classroom courses</a>
+                <a href="#">Video Courses</a>
+                <a href="#">Offline Courses</a>
+            </div>
+            <div class="footer-col">
+                <h4>Community</h4>
+                <a href="#">Learners</a>
+                <a href="#">Partners</a>
+                <a href="#">Developers</a>
+                <a href="#">Transactions</a>
+                <a href="#">Blog</a>
+                <a href="#">Teaching Center</a>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <a href="#">Home</a>
+                <a href="#">Professional Education</a>
+                <a href="#">Courses</a>
+                <a href="#">Admissions</a>
+                <a href="#">Testimonial</a>
+                <a href="#">Programs</a>
+            </div>
+            <div class="footer-col">
+                <h4>More</h4>
+                <a href="#">Press</a>
+                <a href="#">Investors</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Help</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

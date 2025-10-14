@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mes Cours</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables de style InnovaValor */
+        :root {
+            --primary-color: #7B42F6; /* Violet */
+            --secondary-color: #FF5D7B; /* Rose */
+            --bg-sidebar: #2F3249; /* Noir/Gris foncé */
+            --bg-page: #F8F8FC; /* Fond de page clair */
+            --text-dark: #2F3249;
+            --text-light: #5A6A85;
+            --text-white: #FFFFFF;
+            --card-bg: white;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --border-radius: 10px;
+            --border-radius-small: 5px;
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+        }
+
+        /* ==================
+           1. Sidebar (Barre Latérale) - Structure Réutilisée
+           ================== */
+        .sidebar {
+            width: 250px;
+            background-color: var(--bg-sidebar);
+            color: var(--text-white);
+            flex-shrink: 0;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar .logo {
+            padding: 0 20px 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .profile-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .profile-dropdown img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu-category {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 10px 20px 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-white);
+            gap: 15px;
+        }
+        
+        /* Style actif pour "Mes cours" */
+        .menu-item.active-courses a {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .menu-item.active-courses > a i:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Sous-menus */
+        .submenu {
+            list-style: none;
+            padding-left: 55px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        .submenu li a {
+            padding: 8px 20px 8px 0;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: block;
+        }
+        .submenu li a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Élément de menu spécial (Ajouter un brevet) */
+        .menu-item.special a {
+            background-color: var(--secondary-color);
+            margin: 10px 0;
+        }
+
+        /* ==================
+           2. Main Content & Header
+           ================== */
+        .main-content {
+            flex-grow: 1;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            z-index: 50;
+        }
+        .header-left span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .search-box input {
+            padding: 8px 15px;
+            border: 1px solid #E0E0E8;
+            border-radius: var(--border-radius-small);
+            font-size: 0.9rem;
+        }
+        .header-right i {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* ==================
+           3. Page Content - Mes Cours
+           ================== */
+        .page-content {
+            padding: 30px;
+            flex-grow: 1;
+        }
+        
+        /* Bannière de Profil */
+        .profile-header {
+            position: relative;
+            margin-bottom: 30px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 100px;
+        }
+        .profile-header-banner {
+            background-color: var(--secondary-color);
+            height: 100%;
+            width: 100%;
+            /* Simulation de l'image de montagne rose fournie */
+            background-image: url('placeholder-mountain-banner.jpg'); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .profile-header-info {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 30px;
+            color: white;
+        }
+        .profile-header-info p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* 3.2 Liste des Cours */
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .courses-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .courses-grid {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--card-bg); 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-image {
+            height: 180px;
+            background-color: #E0E0E8;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .course-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: var(--border-radius-small);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .course-info {
+            padding: 20px;
+        }
+        .course-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .course-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            height: 40px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #E0E0E8;
+            padding-top: 15px;
+        }
+        .meta-item {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .meta-item i {
+            margin-right: 5px;
+            color: var(--primary-color);
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        .card-actions button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius-small);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .card-actions .btn-view {
+            background-color: var(--secondary-color);
+        }
+        .card-actions .btn-stats {
+            background-color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Logo</div>
+        
+        <div class="profile-dropdown">
+            <img src="https://via.placeholder.com/40/FF5D7B/FFFFFF?text=BA" alt="Profile Image">
+            <div>
+                <h4>Brooklyn Alice</h4>
+                <p style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.7);">Mentor</p>
+            </div>
+            <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-category">Dashboards</li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-chart-bar"></i> Analyses</a>
+            </li>
+
+            <li class="menu-category">Pages</li>
+            <li class="menu-item special">
+                <a href="#"><i class="fas fa-shopping-bag"></i> Ajouter un brevet</a>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-book-open"></i> Mes brevets</a>
+            </li>
+            
+            <li class="menu-category">Docs</li>
+            <li class="menu-item active-courses">
+                <a href="#"><i class="fas fa-folder-open"></i> Mes cours <i class="fas fa-chevron-down" style="margin-left: auto;"></i></a>
+                <ul class="submenu">
+                    <li><a href="#">Cours actifs</a></li>
+                    <li><a href="#">Cours archivés</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-comments"></i> Discussions <i class="fas fa-chevron-down" style="margin-left: auto;"></i></a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="main-content">
+        
+        <header class="top-header">
+            <div class="header-left">
+                <span><a href="#" style="color: var(--text-light);">/ Pages</a> / <span class="current-page">Mes Cours</span></span>
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search here">
+                </div>
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-bell"></i>
+                <i class="fas fa-cog"></i>
+            </div>
+        </header>
+
+        <div class="page-content">
+            
+            <div class="profile-header">
+                <div class="profile-header-banner">
+                    <div class="profile-header-info">
+                        <p>Mes Cours</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="courses-header">
+                <h2>Mes cours actifs (4)</h2>
+                <button class="main-btn" style="background-color: var(--primary-color); color: white; padding: 10px 20px; border: none; border-radius: var(--border-radius-small); font-weight: 600;">
+                    <i class="fas fa-plus"></i> Créer un nouveau cours
+                </button>
+            </div>
+
+            <div class="courses-grid">
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://via.placeholder.com/400x180/7B42F6/FFFFFF?text=Cours+Design+IA');">
+                        <span class="course-tag">Design & IA</span>
+                    </div>
+                    <div class="course-info">
+                        <h3>Fondamentaux du Design de Brevet par IA</h3>
+                        <p>Apprenez à utiliser les outils d'intelligence artificielle pour la conception et la documentation de brevets.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fas fa-user-graduate"></i> 120 Étudiants</div>
+                            <div class="meta-item"><i class="fas fa-clock"></i> 32 Leçons</div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-view"><i class="fas fa-eye"></i> Voir le cours</button>
+                            <button class="btn-stats"><i class="fas fa-chart-bar"></i> Statistiques</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://via.placeholder.com/400x180/FF5D7B/FFFFFF?text=Cours+Loi+IP');">
+                        <span class="course-tag">Loi & IP</span>
+                    </div>
+                    <div class="course-info">
+                        <h3>Droit des Brevets International : Les Bases</h3>
+                        <p>Un aperçu des lois sur la propriété intellectuelle dans les principales juridictions mondiales.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fas fa-user-graduate"></i> 95 Étudiants</div>
+                            <div class="meta-item"><i class="fas fa-clock"></i> 20 Leçons</div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-view"><i class="fas fa-eye"></i> Voir le cours</button>
+                            <button class="btn-stats"><i class="fas fa-chart-bar"></i> Statistiques</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://via.placeholder.com/400x180/4CAF50/FFFFFF?text=Cours+Technologie');">
+                        <span class="course-tag">Technologie</span>
+                    </div>
+                    <div class="course-info">
+                        <h3>Innovation Blockchain et Brevetabilité</h3>
+                        <p>Comment breveter des solutions basées sur la blockchain et les technologies décentralisées.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fas fa-user-graduate"></i> 150 Étudiants</div>
+                            <div class="meta-item"><i class="fas fa-clock"></i> 40 Leçons</div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-view"><i class="fas fa-eye"></i> Voir le cours</button>
+                            <button class="btn-stats"><i class="fas fa-chart-bar"></i> Statistiques</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://via.placeholder.com/400x180/2F3249/FFFFFF?text=Cours+Finance');">
+                        <span class="course-tag">Finance</span>
+                    </div>
+                    <div class="course-info">
+                        <h3>Valorisation des Brevets et Financement</h3>
+                        <p>Méthodes d'évaluation financière des actifs de propriété intellectuelle pour les investisseurs.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fas fa-user-graduate"></i> 40 Étudiants</div>
+                            <div class="meta-item"><i class="fas fa-clock"></i> 15 Leçons</div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-view" style="background-color: var(--text-light);"><i class="fas fa-hourglass-half"></i> En développement</button>
+                            <button class="btn-stats" style="background-color: #6C33E0;"><i class="fas fa-edit"></i> Éditer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card" style="border: 2px dashed var(--text-light); background: transparent; display: flex; align-items: center; justify-content: center; opacity: 0.8; cursor: pointer;">
+                    <a href="#" style="color: var(--text-light); text-decoration: none; text-align: center;">
+                        <i class="fas fa-plus" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p style="color: var(--text-dark);">Ajouter un nouveau cours</p>
+                    </a>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>

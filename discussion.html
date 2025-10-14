@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Discussions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables de style InnovaValor */
+        :root {
+            --primary-color: #7B42F6; /* Violet */
+            --secondary-color: #FF5D7B; /* Rose */
+            --bg-sidebar: #2F3249; /* Noir/Gris foncé */
+            --bg-page: #F8F8FC; /* Fond de page clair */
+            --text-dark: #2F3249;
+            --text-light: #5A6A85;
+            --text-white: #FFFFFF;
+            --card-bg: white;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --border-radius: 10px;
+            --border-radius-small: 5px;
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+        }
+
+        /* ==================
+           1. Sidebar (Barre Latérale) - Structure Réutilisée
+           ================== */
+        .sidebar {
+            width: 250px;
+            background-color: var(--bg-sidebar);
+            color: var(--text-white);
+            flex-shrink: 0;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar .logo {
+            padding: 0 20px 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .profile-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .profile-dropdown img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu-category {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 10px 20px 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-white);
+            gap: 15px;
+        }
+        
+        .menu-item.active-discussions a {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ==================
+           2. Main Content & Header
+           ================== */
+        .main-content {
+            flex-grow: 1;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            z-index: 50;
+        }
+        .header-left span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .search-box input {
+            padding: 8px 15px;
+            border: 1px solid #E0E0E8;
+            border-radius: var(--border-radius-small);
+            font-size: 0.9rem;
+        }
+        .header-right i {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* ==================
+           3. Page Content - Discussion
+           ================== */
+        .page-content {
+            padding: 30px; 
+            flex-grow: 1;
+        }
+
+        /* Bannière de profil (style maquette) */
+        .profile-header {
+            position: relative;
+            margin-bottom: 30px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 100px; /* Réduit la hauteur pour cette page */
+        }
+        .profile-header-banner {
+            background-color: var(--secondary-color);
+            height: 100%;
+            width: 100%;
+            background-image: url('placeholder-mountain-banner.jpg'); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .profile-header-info {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 30px;
+            color: white;
+        }
+        .profile-header-info p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Interface de Discussion */
+        .discussion-interface {
+            display: flex; 
+            background: var(--card-bg); 
+            border-radius: var(--border-radius); 
+            height: calc(100vh - 250px); /* Ajuste la hauteur pour qu'elle remplisse l'espace */
+            min-height: 600px;
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+        }
+        
+        /* 3.1 Liste des Chats (Colonne de gauche) */
+        .chat-list {
+            width: 350px;
+            border-right: 1px solid #E0E0E8; 
+            padding: 20px;
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+        .chat-list h4 {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .search-chat input {
+            width: 100%; 
+            padding: 8px 15px;
+            border: 1px solid #E0E0E8;
+            border-radius: var(--border-radius-small);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .chat-item {
+            display: flex; 
+            align-items: center; 
+            padding: 12px; 
+            border-radius: var(--border-radius-small); 
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: background-color 0.2s;
+        }
+        .chat-item:hover {
+            background-color: var(--bg-page);
+        }
+        .chat-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .chat-item.active p, .chat-item.active span {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .chat-item img {
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            margin-right: 15px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .chat-item h5 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .chat-item p {
+            font-size: 0.75rem; 
+            color: var(--text-light);
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        .chat-item span {
+            margin-left: auto; 
+            font-size: 0.7rem; 
+            color: var(--text-light);
+            flex-shrink: 0;
+        }
+
+        /* 3.2 Fenêtre de Conversation (Colonne de droite) */
+        .chat-window {
+            flex-grow: 1; 
+            display: flex; 
+            flex-direction: column; 
+            padding: 20px;
+        }
+        
+        .chat-header {
+            border-bottom: 1px solid #E0E0E8; 
+            padding-bottom: 15px; 
+            margin-bottom: 15px; 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-header h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .chat-header p {
+            font-size: 0.8rem; 
+            color: var(--text-light);
+        }
+        .chat-actions i {
+            font-size: 1.2rem; 
+            color: var(--text-light);
+            cursor: pointer;
+            margin-left: 15px;
+            transition: color 0.2s;
+        }
+        .chat-actions i:hover {
+            color: var(--primary-color);
+        }
+
+        /* Messages */
+        .messages {
+            flex-grow: 1; 
+            overflow-y: auto;
+            padding-right: 10px; /* Espace pour la barre de défilement */
+        }
+
+        .message-bubble {
+            margin-bottom: 15px;
+            clear: both;
+            display: block;
+        }
+        .message-bubble span {
+            padding: 10px 15px; 
+            border-radius: 15px; 
+            display: inline-block; 
+            max-width: 70%;
+            font-size: 0.95rem;
+        }
+        .message-bubble p {
+            font-size: 0.7rem; 
+            color: var(--text-light); 
+            margin-top: 5px;
+        }
+
+        /* Message de l'utilisateur (Mentor) */
+        .message-bubble.sent {
+            text-align: right;
+        }
+        .message-bubble.sent span {
+            background-color: var(--primary-color); 
+            color: white; 
+            border-radius: 15px 15px 0 15px;
+        }
+        .message-bubble.sent p {
+            text-align: right;
+        }
+
+        /* Message reçu (Support/Étudiant) */
+        .message-bubble.received {
+            text-align: left;
+        }
+        .message-bubble.received span {
+            background-color: #F0F0F8; 
+            color: var(--text-dark); 
+            border-radius: 15px 15px 15px 0;
+        }
+        .message-bubble.received p {
+            text-align: left;
+        }
+
+        /* Champ de saisie du chat */
+        .chat-input {
+            border-top: 1px solid #E0E0E8; 
+            padding-top: 15px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .chat-input input {
+            flex-grow: 1; 
+            padding: 10px 15px; 
+            border: 1px solid #E0E0E8; 
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .chat-input button {
+            background-color: var(--primary-color); 
+            color: white; 
+            border: none; 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .chat-input button:hover {
+            background-color: #6C33E0;
+        }
+        .chat-input .status-icon {
+            color: #4CAF50; /* Vert pour "Vu" */
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Logo</div>
+        
+        <div class="profile-dropdown">
+            <img src="https://via.placeholder.com/40/FF5D7B/FFFFFF?text=BA" alt="Profile Image">
+            <div>
+                <h4>Brooklyn Alice</h4>
+                <p style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.7);">Mentor</p>
+            </div>
+            <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-category">Dashboards</li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-chart-bar"></i> Analyses</a>
+            </li>
+
+            <li class="menu-category">Pages</li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-shopping-bag"></i> Ajouter un brevet</a>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-book-open"></i> Mes brevets</a>
+            </li>
+            
+            <li class="menu-category">Docs</li>
+            <li class="menu-item">
+                <a href="#"><i class="fas fa-folder-open"></i> Mes cours <i class="fas fa-chevron-down" style="margin-left: auto;"></i></a>
+            </li>
+            <li class="menu-item active-discussions">
+                <a href="#"><i class="fas fa-comments"></i> Discussions <i class="fas fa-chevron-down" style="margin-left: auto;"></i></a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="main-content">
+        
+        <header class="top-header">
+            <div class="header-left">
+                <span><a href="#" style="color: var(--text-light);">/ Pages</a> / <span class="current-page">Discussions</span></span>
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search here">
+                </div>
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-bell"></i>
+                <i class="fas fa-cog"></i>
+            </div>
+        </header>
+
+        <div class="page-content">
+            
+            <div class="profile-header">
+                <div class="profile-header-banner">
+                    <div class="profile-header-info">
+                        <p>Discussions</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="discussion-interface">
+                
+                <div class="chat-list">
+                    <h4>Messagens</h4>
+                    <div class="search-chat">
+                        <input type="text" placeholder="Pesquisar chat">
+                    </div>
+                    
+                    <div class="chat-item active">
+                         <img src="https://via.placeholder.com/40/7B42F6/FFFFFF?text=SA" alt="Suporte Admin">
+                         <div>
+                            <h5>Suporte ADMIN</h5>
+                            <p>Último message de: Pesquisar chat</p>
+                         </div>
+                         <span>00:31:00</span>
+                    </div>
+                    
+                    <div class="chat-item">
+                         <img src="https://via.placeholder.com/40/FF5D7B/FFFFFF?text=KW" alt="Kristin Watson">
+                         <div>
+                            <h5>Kristin Watson</h5>
+                            <p>Olá, sobre o curso de design...</p>
+                         </div>
+                         <span>10:00:00</span>
+                    </div>
+
+                    <div class="chat-item">
+                         <img src="https://via.placeholder.com/40/2F3249/FFFFFF?text=MA" alt="Mark Anthony">
+                         <div>
+                            <h5>Mark Anthony</h5>
+                            <p>O meu brevet está pronto?</p>
+                         </div>
+                         <span>09:45:00</span>
+                    </div>
+                    </div>
+                
+                <div class="chat-window">
+                    <div class="chat-header">
+                        <div>
+                            <h5>Suporte ADMIN</h5>
+                            <p>#CUS79BH</p>
+                        </div>
+                        <div class="chat-actions">
+                            <i class="fas fa-phone"></i>
+                            <i class="fas fa-video"></i>
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="messages">
+                         <div class="message-bubble received">
+                             <span>Bom dia! Como podemos ajudá-lo hoje com o seu processo de patente?</span>
+                             <p>8:00 AM</p>
+                         </div>
+                         
+                         <div class="message-bubble sent">
+                             <span>O meu brevet está pronto para a próxima fase. Gostaria de saber quais são os próximos passos.</span>
+                             <p>8:05 AM <i class="fas fa-check-double status-icon"></i></p>
+                         </div>
+                         
+                         <div class="message-bubble received">
+                             <span>Claro, por favor, envie-nos o formulário de revisão final para podermos avançar.</span>
+                             <p>8:10 AM</p>
+                         </div>
+                         
+                         <div class="message-bubble sent">
+                             <span>Enviado! Obrigado.</span>
+                             <p>8:15 AM <i class="fas fa-check-double status-icon"></i></p>
+                         </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" placeholder="Écrire un message">
+                        <i class="far fa-smile" style="color: var(--text-light); font-size: 1.3rem; cursor: pointer;"></i>
+                        <i class="fas fa-paperclip" style="color: var(--text-light); font-size: 1.3rem; cursor: pointer;"></i>
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>
